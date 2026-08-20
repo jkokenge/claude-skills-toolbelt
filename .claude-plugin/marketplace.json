@@ -1,0 +1,17 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "claude-skills-toolbelt",
+  "description": "A pick-and-choose toolbelt of Claude Code skills",
+  "owner": {
+    "name": "jkokenge",
+    "email": "jkokenge@gmail.com"
+  },
+  "plugins": [
+    {
+      "name": "claude-skills-toolbelt",
+      "description": "A pick-and-choose toolbelt of Claude Code skills",
+      "source": ".",
+      "category": "productivity"
+    }
+  ]
+}

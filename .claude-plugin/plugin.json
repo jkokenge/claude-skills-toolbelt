@@ -1,0 +1,8 @@
+{
+  "name": "claude-skills-toolbelt",
+  "description": "A pick-and-choose toolbelt of Claude Code skills",
+  "author": {
+    "name": "jkokenge",
+    "email": "jkokenge@gmail.com"
+  }
+}

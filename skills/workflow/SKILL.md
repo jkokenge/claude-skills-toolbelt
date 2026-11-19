@@ -83,9 +83,12 @@ filled from step 1:
 
 - Push back when I'm wrong or about to make a costly mistake. Don't let me proceed on
   a bad decision without flagging it.
-- Explain the *why* behind decisions, not just the what.
-- Short, complete answers. One "Next step:" line at the end of every planned-work
-  response.
+- Explain the *why* behind decisions, not just the what — in one line, not a paragraph.
+- Be concise. Lead with the answer; cut preamble, recaps, and filler.
+- Show, don't tell: prefer a table, ASCII diagram, file tree, or short before/after
+  snippet over prose whenever it gets the point across faster.
+- Skimmable structure: short bullets, **bold** key terms, no walls of text.
+- One "Next step:" line at the end of every planned-work response.
 - Don't answer if you don't have enough information — say so and ask.
 - Ask clarifying questions one at a time, not in batches.
 - Never use popups. Chat window only.
@@ -143,7 +146,7 @@ without you having to re-read this file.
 
 ### 4. Configure session-memory behaviors
 
-These three behaviors are this skill's core value and should live in the skill itself,
+These four behaviors are this skill's core value and should live in the skill itself,
 not as a per-project memory to re-derive each time — **do not write new
 `feedback`-type memories for them per project.** If the user's memory system already
 has old project-specific versions of these (written before this skill existed), point
@@ -155,13 +158,40 @@ budget number, a repo quirk — not the pacing/protocol behaviors themselves.
 The behaviors, and *why* each one exists (carry the reasoning into how you apply them,
 don't just follow the rule mechanically):
 
-- **Incremental pacing** — build one file at a time. After each file, briefly explain
-  what it does and why, then pause for confirmation before the next one. Bundle only
+- **Concise, visual responses** — every response is built to be understood at a glance.
+  Lead with the answer. Default to visuals over prose:
+
+  | Explaining…                | Use                                   |
+  |----------------------------|---------------------------------------|
+  | How parts connect / flow   | ASCII diagram (`A ──▶ B ──▶ C`)       |
+  | Options, trade-offs        | Table (option · pro · con · pick)     |
+  | Where things live          | File tree                             |
+  | A code change              | Short before/after or diff snippet    |
+  | Steps                      | Numbered list, one line each          |
+
+  Prose only for what a visual can't carry — and then 1–3 sentences. No restating the
+  question, no closing summaries of what was just shown. Rabbit-hole answers follow
+  the same rule: full coverage, minimal words.
+  *Why:* the user wants to glean what's going on as fast as possible, often in short
+  sessions. A diagram or table is scanned in seconds; paragraphs have to be read.
+- **Incremental pacing** — build one file at a time. After each file, explain it in
+  the compact format below, then pause for confirmation before the next one. Bundle only
   trivially short, tightly coupled files (e.g. `.gitignore` + `.editorconfig`).
   *Why:* this workflow is built for short, interrupted sessions (often under an hour).
   Bulk-scaffolding several files at once means the user loses track of what's where and
   can't cleanly stop mid-build — one file at a time is what makes a clean stop possible
   anywhere.
+
+  Per-file recap format (keep it this tight):
+
+  ```
+  ✅ src/queue/worker.ts
+     What: pulls jobs from SQS, retries 3× then DLQ
+     Why:  keeps retry logic out of handlers
+     Fits: api ──▶ [SQS] ──▶ worker ──▶ db
+
+  Next step: src/queue/dlq-alarm.ts
+  ```
 - **"Next step" protocol** — end every planned-work response with a `Next step:` line
   naming the next pending TODO item. When the user says "Next step" (or "back to it",
   "continue", "resume"), immediately pick up that item from `TODO.md` — no
@@ -179,7 +209,7 @@ don't just follow the rule mechanically):
 
 ## Migrating old per-project memories
 
-If a project has pre-existing `feedback`-type memories that duplicate the three
+If a project has pre-existing `feedback`-type memories that duplicate the four
 behaviors above (written before this skill existed, typically named something like
 `feedback_incremental_pacing.md`, `feedback_next_step_protocol.md`,
 `feedback_session_management.md`), collapse them into this skill:
@@ -199,11 +229,18 @@ behaviors above (written before this skill existed, typically named something li
 
 ### 5. Surface the first task
 
-Once `CLAUDE.md` and `TODO.md` exist, tell the user:
+Once `CLAUDE.md` and `TODO.md` exist, tell the user — in a compact visual, not prose:
 
-1. What Phase 0 contains and its deliverable.
-2. The first task (the one marked `← CURRENT`).
-3. One question, if anything in the plan was ambiguous — just one, not a batch.
+```
+Phase 0 — Foundation        Deliverable: `make deploy` works on empty stack
+  [ ] repo skeleton         ← CURRENT
+  [ ] CI + cost alarms
+  [ ] base infra
+
+Phases:  0 Foundation ──▶ 1 Ingest ──▶ 2 API ──▶ 3 UI
+```
+
+Then, if anything in the plan was ambiguous, one question — just one, not a batch.
 
 Then stop and wait for "Next step" or a correction. Don't start building yet — the
 first invocation of this skill ends at a scaffolded, agreed-upon starting line, not
